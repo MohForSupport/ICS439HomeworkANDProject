@@ -1,0 +1,7 @@
+participant,novice,device,os,app_version,network,task,trial,time_s,success,errors,assists,taps,optimal_taps,screens_total,screens_distinct,screens_optimal,error_notes,screen_path,Note
+P1,no,iPhone 13,iOS 18.1,6.4.5,WiFi,T1,2,0.2,1,0,0,0,0,1,1,1,"No mistakes, as soon as you open the app the time is infront of ypu",Home,"instant, expected transit time is in the home page"
+P2,no,iphone 15 plus,,6.4.5,WiFi,T2,3,,,,,,,,,,,,
+P3,no,iphone 15 pro,,6.4.5,WiFi,T3,2,7,1,0,0,8,4,4,4,4,"No error found. All of us are familiar with this app and know where are the places of thing we want to do. However we add 3 tabs because you will 2 to remove the recommanded number, and 2 to write 50 so that 4. in optimal case you want to top up the same recommanded number",Home - e Wallet - Payment Method - Add Money,
+P4,no,iphone 11,,6.4.5,WiFi,T4,4,17,1,0,0,25,10,4,4,4,If you already have car you will need only 10 tabs but if not you will need to add your car infor which will take 25 clicks at best case,Home-Round trip Package-chose car-payment,
+P2,no,iphone 15 plus,,6.4.5,WiFi,T5,3,15,1,0,0,24,7,5,5,5,"T3, T4 will take much time since we did not have a car stored in the database. So we are saving our car info first that’s way it took way longer",Home-insurance-chose vechile- insured and driveer information - policy information - payment,
+P3,no,iphone 15 pro,,6.4.5,WiFi,T6,2,1,1,0,0,1,1,1,1,1,easy header called assistance,Home - Assistance,

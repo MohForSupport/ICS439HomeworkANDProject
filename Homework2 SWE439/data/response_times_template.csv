@@ -1,0 +1,7 @@
+measure,repeat,seconds,device,network,notes
+cold_launch,2,6.2,Iphone 15 pro,WiFi,
+warm_launch,4,0.3,Iphone 15 pro,WiFi,
+traffic_info,5,0.2,Iphone 15 plus,WiFi,Very instance just a time for transition
+live_broadcast,1,0,Iphone 15 plus,WiFi,Not available feature
+wallet_balance,2,0.2,Iphone 13,WiFi,Very instance just a time for transition
+login,3,0.2,Iphone 13,WiFi,"Instant, log in is appearing as soon as I open the app"
