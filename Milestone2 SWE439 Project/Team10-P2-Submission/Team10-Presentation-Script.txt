@@ -1,0 +1,35 @@
+Team 10 - SWE 439 - Presentation script (same text as the slide notes)
+580 words: about 4.1 minutes at 140 words per minute, about 4.5 minutes with pauses.
+
+Slide 1: Title
+Hello, we are Team 10. We present our SWE 439 experiment: what does the Extract Method refactoring do to the coupling, cohesion and size of classes with God Class and Code Clone smells?
+
+Slide 2: Objective
+Extract Method is the usual first fix for both smells. But adding a method changes exactly what coupling and cohesion metrics count. So, following GQM, we asked how it changes coupling, measured with CBO and RFC; cohesion, with LCOM-star and TCC; size, with LOC; and whether the effect differs between the two smell types.
+
+Slide 3: Experiment hypotheses
+For each metric the null hypothesis is: no change. Before refactoring anything we also fixed the expected direction: no change for CBO, plus one for RFC, an increase of LCOM-star, no change of TCC because the new method is private, and for LOC, down for clones but up for God Classes. We test each one with the exact Wilcoxon signed-rank test.
+
+Slide 4: Methodology
+The design is within-subject: each class is measured, refactored once, and measured again. We pinned the releases, detected smells with PMD and CPD, and selected six targets with fixed rules. Each smell got its own clean copy of the release and exactly one Extract Method. Then we ran the full test suites and re-measured with the same tools.
+
+Slide 5: Data description
+We used three Apache Commons libraries: Text, Validator and Codec, with about twenty-two thousand tests in total. From 30 God Classes and 197 clone groups we picked one God Class and one same-class clone per project.
+
+Slide 6: Execution: six Extract Method refactorings
+Here is one example. In ValidatorUtils the same entry-copy logic appeared in two methods; we extracted it into copyEntry, and both methods now call it. All six refactorings compiled, no refactoring introduced a failing test, and only the refactored class changed.
+
+Slide 7: Results: metrics before and after
+These are the five metrics before and after, with the difference in brackets. CBO and TCC never moved. RFC went up by one in five cases. LCOM-star went up in all six. LOC rose slightly for God Classes and fell or stayed the same for clones. All three clones were removed; all three God Classes are still detected, as expected.
+
+Slide 8: Statistical analysis
+Statistically: CBO and TCC have nothing to test, all differences are zero. LCOM-star rose in all six cases, p equals 0.031, so we reject H0.3. RFC rose in five cases, but with one zero difference the smallest possible p is 0.0625, so we keep H0.2. LOC is not significant because the two smell types move in opposite directions, as predicted.
+
+Slide 9: Analysis and discussion
+Why? The LCOM-star rise is purely mechanical: the extracted code takes its field accesses with it, so only the method count grows, and this formula predicts all six values exactly. RFC grows by one because of the internal call. TCC ignores private methods, while PMD's own TCC went down, so the tool decides the verdict. The real benefit is at method level: the long methods became up to 18 percent shorter.
+
+Slide 10: Threats to validity
+Main threats: metrics are tool-specific, so CK measured every dependent variable with fixed settings. The edits were applied by hand rather than by IDE automation, but every patch is included and passes the tests. And with three Java libraries and six pairs, we rely on the individual differences and mechanisms, not only on p-values.
+
+Slide 11: Conclusions
+To conclude: class-level metrics see the cost of Extract Method, one more method and one more call, but not its benefit. It removed all clones but no God Class, so it should be judged with method-level measures and smell detectors. Future work: Extract Class, more projects and other metric tools. Thank you.
